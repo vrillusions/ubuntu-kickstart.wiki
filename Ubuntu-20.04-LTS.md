@@ -1,4 +1,5 @@
 - [Overview](#overview)
+- [Related pages in this wiki](#related-pages-in-this-wiki)
 - [Pxebooting](#pxebooting)
   * [Configuring DHCP](#configuring-dhcp)
   * [Initial attempts at netboot](#initial-attempts-at-netboot)
@@ -16,6 +17,7 @@
 ## Related pages in this wiki
 
 * [Ubuntu 20.04 base cloud-config.yml](https://github.com/vrillusions/ubuntu-kickstart/wiki/Ubuntu-20.04-base-cloud-config.yml)
+* [Ubuntu 20.04 default packages](https://github.com/vrillusions/ubuntu-kickstart/wiki/Ubuntu-20.04-default-packages)
 
 ## Pxebooting
 
