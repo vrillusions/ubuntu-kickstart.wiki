@@ -1,8 +1,17 @@
+- [Overview](#overview)
+- [Pxebooting](#pxebooting)
+  * [Configuring DHCP](#configuring-dhcp)
+  * [Initial attempts at netboot](#initial-attempts-at-netboot)
+- [Initial install](#initial-install)
+  * [Initial remarks](#initial-remarks)
+- [Miscellaneous resources](#miscellaneous-resources)
+
 ## Overview
 
 * See #4 for ticket created to add this
 * Ubuntu no longer officially supports the old debian installer / kickstart files.  At least they went with [cloud init](https://cloudinit.readthedocs.io/en/latest/index.html) instead reinventing another standard.  While kickstart files should still work they shouldn't be relied on so might as well fix it now.
 * Looking in to netbooting and they've also dropped even mentioning the netboot image and instead wanting everyone to use the main server installer.  A problem with this is while testing getting pxeboot working (see below) I had it get initial images and started download of iso but it failed because it ran out of room.
+* New [autoinstall](https://wiki.ubuntu.com/FoundationsTeam/AutomatedServerInstalls) seems like a merge of [cloud-init](https://cloudinit.readthedocs.io/en/latest/index.html) and [curtin](https://curtin.readthedocs.io/en/latest/index.html)
 
 ## Pxebooting
 
@@ -44,7 +53,7 @@ find /srv/tftp -type f -exec chmod 0644 {} \;
 
 TBD
 
-### Initial attempts at netbooting
+### Initial attempts at netboot
 
 * Initially had a bunch of issues till I set the right DHCP options.  Was still not successful as it complained about not enough space.  So still a work in progress
 
@@ -53,5 +62,65 @@ TBD
 * Testing setup: VirtualBOX with 20gb drive and 2gb ram and 2 vcpu
 * Be sure vm's network is set to bridged so you will pull a the BOOTP files needed
 * on boot press `F12` and then `L` to use netboot since it doesn't appear to by default
+* Since netboot didn't actually work I did a full install by loading ISO in to virtualbox
+* Once you see keyboard on bottom of screen hit escape
+  * Did some hunting around in startup options and nothing useful
+* Entered local apt-cache server when it asked for proxy
+* use entire drive and choose `setup LVM group`
+* Install OpenSSH - Has an option to import keys from github or launchpad but I didn't do that
+* now during install all you get is `ctrl-alt-F2` to get a terminal session but no way to show debug logging.  Suppose could just figure out where the install log is writing to and use that
+
+### Initial remarks
+
+* The naming of lvm is bad because they use dashes in name it becomes `/dev/mapper/ubuntu--vg-ubuntu--lv`
+* Uses around 2.2GB space
+* Doesn't create a swap partition
+* On reboots it sits on grub screen for 30 seconds
+* Made `/` only 4GB.  With `/boot` at 1GB that leaves 15GB in LVM to expand existing mounts or create new ones
+* It creates several snap mounts include LXD which a basic server wouldn't need
+* So looks like I'll basically need to run install and then remove all the extra packages I don't want
+
+```plain
+$ df -h
+Filesystem                         Size  Used Avail Use% Mounted on
+udev                               952M     0  952M   0% /dev
+tmpfs                              199M  1.1M  198M   1% /run
+/dev/mapper/ubuntu--vg-ubuntu--lv  3.9G  2.1G  1.7G  56% /
+tmpfs                              994M     0  994M   0% /dev/shm
+tmpfs                              5.0M     0  5.0M   0% /run/lock
+tmpfs                              994M     0  994M   0% /sys/fs/cgroup
+/dev/sda2                          976M  103M  806M  12% /boot
+/dev/loop0                          28M   28M     0 100% /snap/snapd/7264
+/dev/loop1                          55M   55M     0 100% /snap/core18/1705
+/dev/loop2                          69M   69M     0 100% /snap/lxd/14804
+tmpfs                              199M     0  199M   0% /run/user/1000
+```
+
+```plain
+$ free -h
+              total        used        free      shared  buff/cache   available
+Mem:          1.9Gi       166Mi       1.3Gi       1.0Mi       440Mi       1.6Gi
+Swap:            0B          0B          0B
+```
+
+```plain
+# snap list
+Name    Version   Rev    Tracking         Publisher   Notes
+core18  20200311  1705   latest/stable    canonical✓  base
+lxd     4.0.1     14804  latest/stable/…  canonical✓  -
+snapd   2.44.3    7264   latest/stable    canonical✓  snapd
+```
+
+## Miscellaneous resources
+
+* talks about setting up a config-drive with user metadata https://discourse.ubuntu.com/t/server-installer-plans-for-20-04-lts/13631/41
+* the iso has preseed files, don't know how to do equivalent with new config
+
+
+
 
 Still WIP
+
+---
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
