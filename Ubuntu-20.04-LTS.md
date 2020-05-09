@@ -13,6 +13,10 @@
 * Looking in to netbooting and they've also dropped even mentioning the netboot image and instead wanting everyone to use the main server installer.  A problem with this is while testing getting pxeboot working (see below) I had it get initial images and started download of iso but it failed because it ran out of room.
 * New [autoinstall](https://wiki.ubuntu.com/FoundationsTeam/AutomatedServerInstalls) seems like a merge of [cloud-init](https://cloudinit.readthedocs.io/en/latest/index.html) and [curtin](https://curtin.readthedocs.io/en/latest/index.html)
 
+## Related pages in this wiki
+
+* [Ubuntu 20.04 base cloud-config.yml](https://github.com/vrillusions/ubuntu-kickstart/wiki/Ubuntu-20.04-base-cloud-config.yml)
+
 ## Pxebooting
 
 * Copy `ubuntu-20.04-live-server-amd64.iso` to a local server to host it on a web site.  Ideally this is on the same server as tftpd since you'll need to extract some files.
