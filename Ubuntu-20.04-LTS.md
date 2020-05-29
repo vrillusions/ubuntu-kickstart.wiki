@@ -61,7 +61,8 @@ TBD
 
 ### Initial attempts at netboot
 
-* Initially had a bunch of issues till I set the right DHCP options.  Was still not successful as it complained about not enough space.  So still a work in progress
+* ~Initially had a bunch of issues till I set the right DHCP options.  Was still not successful as it complained about not enough space.  So still a work in progress~
+  * Turns out this was an issue with memdisk not having enough space.  Had to up the memory on VM to 3GB before it could download the entire iso.  Haven't done a full test using netboot.
 
 ## Initial install
 
