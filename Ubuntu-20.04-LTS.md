@@ -64,6 +64,10 @@ TBD
 * ~Initially had a bunch of issues till I set the right DHCP options.  Was still not successful as it complained about not enough space.  So still a work in progress~
   * Turns out this was an issue with memdisk not having enough space.  Had to up the memory on VM to 3GB before it could download the entire iso.  Haven't done a full test using netboot.
 
+## Attempted to install with kickstart file fails
+
+Tried to use the 18.04 kickstart file by modifying the boot string to add `ks=http://...` and it completely ignored it.  Maybe extra config options had to be specified or you had to use the alternate install img (if that even exists now) 
+
 ## Initial install
 
 * Testing setup: VirtualBOX with 20gb drive and 2gb ram and 2 vcpu
