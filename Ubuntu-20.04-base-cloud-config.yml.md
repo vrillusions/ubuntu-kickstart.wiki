@@ -1,4 +1,4 @@
-Here are the contents of cloud-config.yml from a base install.  Not the original file compressed lines (for example the `identity` field was a long series of values surrounded by `{}`)  I expanded most of those out for clarity.
+Here are the contents of cloud-config.yml from a base install.  Note the original file compressed lines (for example the `identity` field was a long series of values surrounded by `{}`)  I expanded most of those out for clarity.
 
 ```yaml
 #root@ubuntu2004:~# cat /var/log/installer/autoinstall-user-data
