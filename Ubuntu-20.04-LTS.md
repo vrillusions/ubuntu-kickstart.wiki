@@ -3,6 +3,7 @@
 - [Pxebooting](#pxebooting)
   * [Configuring DHCP](#configuring-dhcp)
   * [Initial attempts at netboot](#initial-attempts-at-netboot)
+- [Attempted to install with kickstart file fails](#attempted-to-install-with-kickstart-file-fails)
 - [Initial install](#initial-install)
   * [Initial remarks](#initial-remarks)
 - [Miscellaneous resources](#miscellaneous-resources)
