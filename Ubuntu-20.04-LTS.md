@@ -87,10 +87,12 @@ Tried to use the 18.04 kickstart file by modifying the boot string to add `ks=ht
 * The naming of lvm is bad because they use dashes in name it becomes `/dev/mapper/ubuntu--vg-ubuntu--lv`
 * Uses around 2.2GB space
 * Doesn't create a swap partition
-* On reboots it sits on grub screen for 30 seconds
 * Made `/` only 4GB.  With `/boot` at 1GB that leaves 15GB in LVM to expand existing mounts or create new ones
-* It creates several snap mounts include LXD which a basic server wouldn't need
+* It creates several snap mounts include LXD which a basic server shouldn't need. Except....
+    * Note the core18 snap mount.  What it's doing is loading a core 18.04 snap module and then overlays local file system over it (or other way around).  All that's installed are some updated kernel modules.  The majority of install is from that core18, hence why the whole turning off install recommends is pointless.
 * So looks like I'll basically need to run install and then remove all the extra packages I don't want
+* The autoinstall options are appended to boot command.  It doesn't appear to keep checking in on every boot though
+
 
 ```plain
 $ df -h
