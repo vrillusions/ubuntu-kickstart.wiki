@@ -90,6 +90,7 @@ Tried to use the 18.04 kickstart file by modifying the boot string to add `ks=ht
 * Made `/` only 4GB.  With `/boot` at 1GB that leaves 15GB in LVM to expand existing mounts or create new ones
 * It creates several snap mounts include LXD which a basic server shouldn't need. Except....
     * Note the core18 snap mount.  What it's doing is loading a core 18.04 snap module and then overlays local file system over it (or other way around).  All that's installed are some updated kernel modules.  The majority of install is from that core18, hence why the whole turning off install recommends is pointless.
+        * So I removed all the snapd stuff and everything is still fine so I'm not quite sure what that core18 is used for.  Or how the isntaller actually installs things.  Perhaps it just copies a prebuilt image over the system
 * So looks like I'll basically need to run install and then remove all the extra packages I don't want
 * The autoinstall options are appended to boot command.  It doesn't appear to keep checking in on every boot though
 
