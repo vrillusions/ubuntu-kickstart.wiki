@@ -67,7 +67,9 @@ TBD
 
 ## Attempted to install with kickstart file fails
 
-Tried to use the 18.04 kickstart file by modifying the boot string to add `ks=http://...` and it completely ignored it.  Maybe extra config options had to be specified or you had to use the alternate install img (if that even exists now) 
+~Tried to use the 18.04 kickstart file by modifying the boot string to add `ks=http://...` and it completely ignored it.  Maybe extra config options had to be specified or you had to use the alternate install img (if that even exists now)~
+
+Looking at release notes on 20.04.1 and saw mention of <http://cdimage.ubuntu.com/ubuntu-legacy-server/releases/20.04/release/> which peaked my interest.  Turns out that's what they call the alternate install image now.  That ISO _does_ support kickstart files.  Even better I was able to use my 18.04 kickstart with zero modifications and it worked.  And since that can turn off the install recommends option it brings package list down from 568 using new installer to 352 with legacy server image.  Interestingly it doesn't install snapd so I guess it's not a requirement.
 
 ## Initial install
 
